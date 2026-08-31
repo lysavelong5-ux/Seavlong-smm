@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEAVLONG BOOSTER - SMM Panel</title>
+    
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <style>
+        /* ការរចនា (CSS) ឱ្យស្របតាមពណ៌ Theme របស់ Telegram */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--tg-theme-bg-color, #f0f2f5);
+            color: var(--tg-theme-text-color, #222);
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: var(--tg-theme-button-color, #2481cc);
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: var(--tg-theme-hint-color, #999);
+            margin-bottom: 25px;
+        }
+        .service-card {
+            background: var(--tg-theme-secondary-bg-color, #ffffff);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .service-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0 0 8px 0;
+        }
+        .service-price {
+            color: #28a745;
+            font-weight: bold;
+            margin: 0 0 15px 0;
+        }
+        .btn-order {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--tg-theme-button-color, #2481cc);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-order:active {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🚀 SEAVLONG BOOSTER</h1>
+    <p class="subtitle">ប្រព័ន្ធ SMM ដ៏ល្អបំផុតរបស់អ្នក</p>
+
+    <div class="service-card">
+        <h3 class="service-title">👍 Boost Facebook Likes</h3>
+        <p class="service-price">តម្លៃ: $1.00 / 1000 Likes</p>
+        <button class="btn-order" onclick="orderService('Facebook Likes', 1.00)">កុម្ម៉ង់ឥឡូវនេះ</button>
+    </div>
+
+    <div class="service-card">
+        <h3 class="service-title">👥 Telegram Members</h3>
+        <p class="service-price">តម្លៃ: $2.50 / 1000 Members</p>
+        <button class="btn-order" onclick="orderService('Telegram Members', 2.50)">កុម្ម៉ង់ឥឡូវនេះ</button>
+    </div>
+
+    <script>
+        // ផ្តួចផ្តើម Telegram Web App
+        const tg = window.Telegram.WebApp;
+        
+        // ពង្រីកអេក្រង់ឱ្យពេញ (Full Screen) ពេលបើក
+        tg.expand();
+
+        // មុខងារពេលចុចប៊ូតុង "កុម្ម៉ង់ឥឡូវនេះ"
+        function orderService(serviceName, price) {
+            // បង្ហាញ Popup ជូនដំណឹងនៅលើ Telegram ផ្ទាល់
+            tg.showConfirm(`តើអ្នកពិតជាចង់កុម្ម៉ង់សេវាកម្ម ${serviceName} ក្នុងតម្លៃ $${price} មែនទេ?`, function(agreed) {
+                if (agreed) {
+                    // បញ្ជូនទិន្នន័យទៅកាន់ Bot វិញដើម្បីដំណើរការទូទាត់ ឬកត់ត្រា
+                    const orderData = {
+                        action: "order",
+                        service: serviceName,
+                        price: price
+                    };
+                    tg.sendData(JSON.stringify(orderData));
+                }
+            });
+        }
+    </script>
+</body>
+</html>
