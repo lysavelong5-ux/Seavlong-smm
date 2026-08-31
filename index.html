@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SEAVLONG BOOSTER - SMM Panel</title>
     
+    <!-- Telegram WebApp Script -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
@@ -87,3 +88,155 @@
             margin-bottom: 10px;
         }
         .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+        .input-field {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .btn-order {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: var(--tg-theme-button-color, #2481cc);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🚀 SEAVLONG BOOSTER</h1>
+    <p class="subtitle">ជ្រើសរើសប្រភេទសេវាកម្ម</p>
+
+    <button class="category-btn" onclick="toggleServices('facebook-services')">
+        <div><i class="fab fa-facebook category-icon"></i>សេវាកម្ម Facebook</div>
+        <i class="fas fa-chevron-down"></i>
+    </button>
+
+    <div id="facebook-services" class="services-container">
+        
+        <div class="service-card">
+            <h3 class="service-title">👤 Facebook Followers</h3>
+            <p class="service-price">$2.00 / 1000 Followers</p>
+            <div class="input-group">
+                <label>លីង Facebook Profile ឬ Page:</label>
+                <input type="url" id="link-fb-follow" class="input-field" placeholder="https://www.facebook.com/...">
+            </div>
+            <div class="input-group">
+                <label>ចំនួន (អប្បបរមា 1000):</label>
+                <input type="number" id="qty-fb-follow" class="input-field" value="1000" min="1000">
+            </div>
+            <button class="btn-order" onclick="placeOrder('Facebook Followers', 'link-fb-follow', 'qty-fb-follow', 2.00)">បញ្ជាទិញឥឡូវនេះ</button>
+        </div>
+
+        <div class="service-card">
+            <h3 class="service-title">👍 Facebook Post Likes</h3>
+            <p class="service-price">$0.50 / 1000 Likes</p>
+            <div class="input-group">
+                <label>លីង Post ដែលចង់បាន Like:</label>
+                <input type="url" id="link-fb-like" class="input-field" placeholder="https://www.facebook.com/post...">
+            </div>
+            <div class="input-group">
+                <label>ចំនួន (អប្បបរមា 500):</label>
+                <input type="number" id="qty-fb-like" class="input-field" value="500" min="500">
+            </div>
+            <button class="btn-order" onclick="placeOrder('Facebook Post Likes', 'link-fb-like', 'qty-fb-like', 0.50)">បញ្ជាទិញឥឡូវនេះ</button>
+        </div>
+        
+        <div class="service-card">
+            <h3 class="service-title">👁️ Facebook Video/Reels Views</h3>
+            <p class="service-price">$0.10 / 1000 Views</p>
+            <div class="input-group">
+                <label>លីង Video ឬ Reels:</label>
+                <input type="url" id="link-fb-view" class="input-field" placeholder="https://www.facebook.com/video...">
+            </div>
+            <div class="input-group">
+                <label>ចំនួន (អប្បបរមា 1000):</label>
+                <input type="number" id="qty-fb-view" class="input-field" value="1000" min="1000">
+            </div>
+            <button class="btn-order" onclick="placeOrder('Facebook Video Views', 'link-fb-view', 'qty-fb-view', 0.10)">បញ្ជាទិញឥឡូវនេះ</button>
+        </div>
+
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        function toggleServices(containerId) {
+            const container = document.getElementById(containerId);
+            container.classList.toggle('active');
+        }
+
+        // Token និង Group ID របស់អ្នក
+        const BOT_TOKEN = '8675478122:AAFem3pCVLz_zZBebYuRmWcKGFAR1FBGY5Y'; 
+        const CHAT_ID = '-1004419317040'; 
+
+        function placeOrder(serviceName, linkId, qtyId, pricePer1000) {
+            const link = document.getElementById(linkId).value;
+            const quantity = parseInt(document.getElementById(qtyId).value);
+            
+            if (!link) {
+                tg.showAlert("សូមបញ្ចូលលីង (Link) ឲ្យបានត្រឹមត្រូវ!");
+                return;
+            }
+            if (!quantity || quantity <= 0) {
+                tg.showAlert("សូមពិនិត្យមើលចំនួនម្ដងទៀត!");
+                return;
+            }
+
+            const totalPrice = (quantity / 1000) * pricePer1000;
+
+            const user = tg.initDataUnsafe?.user;
+            const customerName = user ? (user.first_name + " " + (user.last_name || "")) : "អតិថិជន";
+            const username = user?.username ? `(@${user.username})` : "";
+
+            tg.showConfirm(`ការបញ្ជាទិញរបស់អ្នក៖\n- សេវាកម្ម: ${serviceName}\n- ចំនួន: ${quantity}\n- តម្លៃសរុប: $${totalPrice.toFixed(3)}\n\nតើអ្នកចង់បន្តមែនទេ?`, function(agreed) {
+                if (agreed) {
+                    
+                    const messageText = `🔔 <b>ការបញ្ជាទិញថ្មី! (New Order)</b>\n➖➖➖➖➖➖➖➖➖➖\n👤 <b>អតិថិជន:</b> ${customerName} ${username}\n📦 <b>សេវាកម្ម:</b> ${serviceName}\n🔗 <b>លីង:</b> ${link}\n📊 <b>ចំនួន:</b> ${quantity}\n💰 <b>តម្លៃសរុប:</b> $${totalPrice.toFixed(3)}\n➖➖➖➖➖➖➖➖➖➖\n✅ សូមពិនិត្យនិងដំណើរការ!`;
+
+                    const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+                    
+                    fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            chat_id: CHAT_ID,
+                            text: messageText,
+                            parse_mode: 'HTML'
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if(data.ok) {
+                            tg.showAlert("✅ ការបញ្ជាទិញបានជោគជ័យ! សារបានផ្ញើចូល Group របស់អ្នកហើយ។");
+                            setTimeout(() => tg.close(), 2000);
+                        } else {
+                            // ប្រសិនបើ Error វានឹងប្រាប់មូលហេតុ
+                            tg.showAlert("❌ បញ្ហា: " + data.description);
+                        }
+                    })
+                    .catch(error => {
+                        tg.showAlert("❌ មានបញ្ហាប្រព័ន្ធអ៊ីនធឺណិត!");
+                    });
+                }
+            });
+        }
+    </script>
+</body>
+</html>
