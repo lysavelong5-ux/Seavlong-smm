@@ -1,157 +1,79 @@
-<!DOCTYPE html>
-<html lang="km">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SEAVLONG BOOSTER - SMM Panel</title>
-    
-    <!-- ភ្ជាប់ Script របស់ Telegram Mini App -->
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    
-    <style>
-        /* ការរចនា (CSS) ឱ្យស្របតាមពណ៌ Theme របស់ Telegram */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--tg-theme-bg-color, #f0f2f5);
-            color: var(--tg-theme-text-color, #222);
-            margin: 0;
-            padding: 20px;
-        }
-        h1 {
-            text-align: center;
-            color: var(--tg-theme-button-color, #2481cc);
-            font-size: 24px;
-            margin-bottom: 5px;
-        }
-        .subtitle {
-            text-align: center;
-            font-size: 14px;
-            color: var(--tg-theme-hint-color, #999);
-            margin-bottom: 25px;
-        }
-        .service-card {
-            background: var(--tg-theme-secondary-bg-color, #ffffff);
-            border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 15px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-        }
-        .service-title {
-            font-size: 18px;
-            font-weight: bold;
-            margin: 0 0 8px 0;
-        }
-        .service-price {
-            color: #28a745;
-            font-weight: bold;
-            margin: 0 0 15px 0;
-        }
-        
-        /* រចនាប្រអប់បញ្ចូលទិន្នន័យ */
-        .input-group {
-            margin-bottom: 15px;
-        }
-        .input-group label {
-            display: block;
-            margin-bottom: 5px;
-            font-size: 14px;
-            font-weight: bold;
-        }
-        .input-field {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 14px;
-            box-sizing: border-box; /* ដើម្បីកុំឱ្យហៀរចេញក្រៅ */
-        }
-
-        .btn-order {
-            display: block;
-            width: 100%;
-            padding: 12px;
-            background-color: var(--tg-theme-button-color, #2481cc);
-            color: var(--tg-theme-button-text-color, #ffffff);
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .btn-order:active {
-            opacity: 0.8;
-        }
-    </style>
-</head>
-<body>
-
-    <h1>🚀 SEAVLONG BOOSTER</h1>
-    <p class="subtitle">ប្រព័ន្ធ SMM ដ៏ល្អបំផុតរបស់អ្នក</p>
-
-    <div class="service-card">
-        <h3 class="service-title">👤 Boost Facebook Followers</h3>
-        <p class="service-price">តម្លៃ: $2.00 / 1000 Followers</p>
-        
-        <!-- ប្រអប់សម្រាប់ដាក់ Link -->
-        <div class="input-group">
-            <label for="fbLink">លីង Facebook (Link Profile ឬ Page):</label>
-            <input type="url" id="fbLink" class="input-field" placeholder="https://www.facebook.com/yourprofile">
-        </div>
-        
-        <!-- ប្រអប់សម្រាប់ដាក់ចំនួន -->
-        <div class="input-group">
-            <label for="quantity">ចំនួន Follower ដែលចង់បាន:</label>
-            <input type="number" id="quantity" class="input-field" value="1000" min="1000">
-        </div>
-
-        <button class="btn-order" onclick="placeOrder()">បញ្ជាទិញឥឡូវនេះ</button>
-    </div>
-
     <script>
-        // ផ្តួចផ្តើម Telegram Web App
         const tg = window.Telegram.WebApp;
         tg.expand();
 
-        // មុខងារពេលចុចប៊ូតុង "បញ្ជាទិញឥឡូវនេះ"
-        function placeOrder() {
-            // ចាប់យកទិន្នន័យពីប្រអប់បញ្ចូល
-            const link = document.getElementById("fbLink").value;
-            const quantity = parseInt(document.getElementById("quantity").value);
-            const pricePer1000 = 2.00; // តម្លៃសម្រាប់ 1000 
+        function toggleServices(containerId) {
+            const container = document.getElementById(containerId);
+            container.classList.toggle('active');
+        }
+
+        // --- Token របស់អ្នកត្រូវបានបញ្ចូលរួចរាល់ ---
+        const BOT_TOKEN = '8675478122:AAFem3pCVLz_zZBebYuRmWcKGFAR1FBGY5Y'; 
+        
+        // --- នេះគឺជា ID របស់អ្នកដែលយកពីរូបភាព ---
+        const CHAT_ID = '8904196183'; 
+
+        function placeOrder(serviceName, linkId, qtyId, pricePer1000) {
+            const link = document.getElementById(linkId).value;
+            const quantity = parseInt(document.getElementById(qtyId).value);
             
-            // ត្រួតពិនិត្យមើលថាតើអតិថិជនបានដាក់លីងហើយឬនៅ
             if (!link) {
-                tg.showAlert("សូមបញ្ចូលលីង (Link) Facebook របស់អ្នក!");
+                tg.showAlert("សូមបញ្ចូលលីង (Link) ឲ្យបានត្រឹមត្រូវ!");
                 return;
             }
-            
-            // ត្រួតពិនិត្យមើលចំនួនអប្បបរមា
-            if (quantity < 1000) {
-                tg.showAlert("ចំនួនអប្បបរមាគឺ 1000 Followers!");
+            if (!quantity || quantity <= 0) {
+                tg.showAlert("សូមពិនិត្យមើលចំនួនម្ដងទៀត!");
                 return;
             }
 
-            // គណនាតម្លៃសរុប
             const totalPrice = (quantity / 1000) * pricePer1000;
 
-            // បង្ហាញការបញ្ជាក់នៅលើ Telegram ផ្ទាល់
-            tg.showConfirm(`ការបញ្ជាទិញរបស់អ្នក៖\n- ចំនួន: ${quantity} Followers\n- តម្លៃសរុប: $${totalPrice.toFixed(2)}\n\nតើអ្នកពិតជាចង់បន្តការទិញនេះមែនទេ?`, function(agreed) {
+            const user = tg.initDataUnsafe?.user;
+            const customerName = user ? (user.first_name + " " + (user.last_name || "")) : "អតិថិជនមិនស្គាល់ឈ្មោះ";
+            const username = user?.username ? `(@${user.username})` : "";
+
+            tg.showConfirm(`ការបញ្ជាទិញរបស់អ្នក៖\n- សេវាកម្ម: ${serviceName}\n- ចំនួន: ${quantity}\n- តម្លៃសរុប: $${totalPrice.toFixed(3)}\n\nតើអ្នកចង់បន្តមែនទេ?`, function(agreed) {
                 if (agreed) {
-                    // បញ្ជូនទិន្នន័យទៅកាន់ Bot ដើម្បីទទួលការកម្ម៉ង់
-                    const orderData = {
-                        action: "order",
-                        service: "Facebook Followers",
-                        link: link,
-                        quantity: quantity,
-                        total_price: totalPrice.toFixed(2)
-                    };
                     
-                    // ផ្ញើ Data ទៅ Telegram Bot
-                    tg.sendData(JSON.stringify(orderData));
+                    const messageText = `
+🚨 <b>មានការបញ្ជាទិញថ្មី! (New Order)</b>
+➖➖➖➖➖➖➖➖➖➖
+👤 <b>អតិថិជន:</b> ${customerName} ${username}
+📦 <b>សេវាកម្ម:</b> ${serviceName}
+🔗 <b>លីង (Link):</b> ${link}
+📊 <b>ចំនួន (Quantity):</b> ${quantity}
+💰 <b>តម្លៃសរុប:</b> $${totalPrice.toFixed(3)}
+➖➖➖➖➖➖➖➖➖➖
+✅ សូមចូលទៅកាន់ផ្ទាំងគ្រប់គ្រងដើម្បីទូទាត់!`;
+
+                    const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+                    
+                    fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            chat_id: CHAT_ID,
+                            text: messageText,
+                            parse_mode: 'HTML'
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if(data.ok) {
+                            tg.showAlert("✅ ការបញ្ជាទិញបានជោគជ័យ! យើងនឹងទាក់ទងទៅអ្នកក្នុងពេលឆាប់ៗនេះ។");
+                            setTimeout(() => tg.close(), 2000);
+                        } else {
+                            tg.showAlert("❌ មានបញ្ហាក្នុងការផ្ញើការបញ្ជាទិញ។ សូមពិនិត្យមើល Token របស់ Bot ម្ដងទៀត។");
+                            console.error("Telegram API Error:", data);
+                        }
+                    })
+                    .catch(error => {
+                        tg.showAlert("❌ មានបញ្ហាប្រព័ន្ធអ៊ីនធឺណិត!");
+                        console.error("Fetch Error:", error);
+                    });
                 }
             });
         }
     </script>
-</body>
-</html>
